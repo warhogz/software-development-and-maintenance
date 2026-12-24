@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Корневой элемент POM задаёт пространство имён Maven и схему XML. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <!-- Версия формата POM для Maven. -->
   <modelVersion>4.0.0</modelVersion>
+  <!-- Группа, имя и версия определяют проект, WAR служит для развёртывания на сервере. -->
   <groupId>ru.rsue</groupId><artifactId>employees-domain</artifactId><version>1.0.0</version><packaging>war</packaging>
+  <!-- Компилируем для Java 17 и читаем исходники в UTF-8. -->
   <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <!-- Servlet API нужен при компиляции, во время работы его предоставляет контейнер. -->
   <dependencies><dependency><groupId>jakarta.servlet</groupId><artifactId>jakarta.servlet-api</artifactId><version>6.0.0</version><scope>provided</scope></dependency></dependencies>
+  <!-- Имя итогового архива будет employees.war. -->
   <build><finalName>employees</finalName></build>
 </project>

@@ -1,22 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Корневой элемент POM задаёт пространство имён Maven и схему XML. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <!-- Версия формата POM для Maven. -->
   <modelVersion>4.0.0</modelVersion>
+  <!-- Группа объединяет связанные проекты Maven. -->
   <groupId>ru.rgups</groupId>
+  <!-- Имя проекта в координатах Maven. -->
   <artifactId>persons</artifactId>
+  <!-- Версия самого приложения. -->
   <version>1.0.0</version>
+  <!-- WAR упаковывает веб-ресурсы и классы для сервера. -->
   <packaging>war</packaging>
+  <!-- Общие параметры сборки. -->
   <properties>
+    <!-- Компилятор использует возможности Java 17. -->
     <maven.compiler.release>17</maven.compiler.release>
+    <!-- UTF-8 сохраняет кириллицу в исходниках. -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
+  <!-- Список библиотек проекта. -->
   <dependencies>
+    <!-- Описываем зависимость от API сервлетов. -->
     <dependency>
+      <!-- Группа Jakarta Servlet. -->
       <groupId>jakarta.servlet</groupId>
+      <!-- Имя библиотеки с интерфейсами сервлетов. -->
       <artifactId>jakarta.servlet-api</artifactId>
+      <!-- Версия API соответствует web.xml. -->
       <version>6.0.0</version>
+      <!-- Сервер предоставляет API, поэтому в WAR библиотека не попадёт. -->
       <scope>provided</scope>
     </dependency>
   </dependencies>
+  <!-- Итоговый архив получит имя persons.war. -->
   <build><finalName>persons</finalName></build>
 </project>
