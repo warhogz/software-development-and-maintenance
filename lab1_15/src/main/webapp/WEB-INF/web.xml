@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Версия дескриптора соответствует Servlet API 6. -->
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.0">
+  <!-- При запросе корня сервер открывает главное меню. -->
   <welcome-file-list><welcome-file>index.jsp</welcome-file></welcome-file-list>
 </web-app>

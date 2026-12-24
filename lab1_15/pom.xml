@@ -1,14 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Корень файла Maven и пространство имён POM. -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <!-- Версия формата POM. -->
   <modelVersion>4.0.0</modelVersion>
+  <!-- Координаты проекта и формат веб-архива WAR. -->
   <groupId>ru.rsue</groupId><artifactId>employees-crud</artifactId><version>1.0.0</version><packaging>war</packaging>
+  <!-- Собираем под Java 17 с кодировкой UTF-8. -->
   <properties><maven.compiler.release>17</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
+  <!-- Библиотеки приложения. -->
   <dependencies>
+    <!-- Servlet API предоставляет сервер, поэтому provided исключает его из WAR. -->
     <dependency><groupId>jakarta.servlet</groupId><artifactId>jakarta.servlet-api</artifactId><version>6.0.0</version><scope>provided</scope></dependency>
+    <!-- API определяет стандартные теги JSTL. -->
     <dependency><groupId>jakarta.servlet.jsp.jstl</groupId><artifactId>jakarta.servlet.jsp.jstl-api</artifactId><version>3.0.0</version></dependency>
+    <!-- Реализация JSTL выполняет теги на сервере. -->
     <dependency><groupId>org.glassfish.web</groupId><artifactId>jakarta.servlet.jsp.jstl</artifactId><version>3.0.1</version></dependency>
+    <!-- JDBC-драйвер PostgreSQL нужен при запуске. -->
     <dependency><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId><version>42.7.5</version><scope>runtime</scope></dependency>
   </dependencies>
+  <!-- Имя собранного архива employees.war. -->
   <build><finalName>employees</finalName></build>
 </project>
